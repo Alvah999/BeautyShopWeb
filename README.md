@@ -40,3 +40,7 @@ Test widths 320, 375, 390, 768, 1024, 1440 and 1920px; verify light/dark text co
 ## Architecture
 
 `src/App.jsx`: storefront and interactive React components. `src/data.js`: replaceable illustrative catalog. `src/styles.css`: semantic tokens and responsive editorial styling. `public/images`: provided campaign reference photography.
+
+## 3D studio
+
+Procedural Three.js tumbler with 6 colors, 3 finishes, custom Unicode name, dynamic sample pricing, save/share URL, camera presets, explode view, lighting modes and PNG export. This is an interactive prototype, not a live ordering/payment system. Run `npm install` then `npm run dev`. Run `npm run build` to verify.

@@ -1,0 +1,78 @@
+
+/* LOUVE 3D Configurator — intentionally scoped to preserve the existing storefront. */
+.louve-config{padding:clamp(40px,6vw,96px) max(20px,calc((100vw - 1380px)/2));background:#f1e9e3;color:#211D1E;font-family:'Manrope',Arial,sans-serif}
+[data-theme="dark"] .louve-config{background:#2b2226;color:#F8F4EF}
+.louve-config *{box-sizing:border-box}
+.louve-config-heading{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:28px}
+.louve-config-heading h2{font-family:'Cormorant Garamond','Noto Serif',Georgia,serif;font-size:clamp(42px,5vw,78px);line-height:.97;letter-spacing:-.025em;font-weight:500;color:inherit;margin:14px 0 17px}
+.louve-config-heading h2 em{font-weight:400;color:#a36474}
+.louve-config-heading p{color:#6e565b;margin:0;font-size:13px;line-height:1.7;max-width:500px}
+[data-theme="dark"] .louve-config-heading p{color:#e1c7ce}
+.config-kicker,.config-edition,.config-step{font-size:10px;letter-spacing:2px;font-weight:700;color:#85475a}
+[data-theme="dark"] .config-kicker,[data-theme="dark"] .config-edition,[data-theme="dark"] .config-step{color:#dca1b2}
+.config-edition{white-space:nowrap;padding-bottom:7px}
+.config-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr);gap:18px;align-items:start}
+.config-viewer,.config-panel{min-width:0}
+.config-stage{height:clamp(470px,51vw,690px);min-width:0;position:relative;overflow:hidden;background:#e8ddd7;border:1px solid #491d291a}
+.config-stage canvas{display:block;touch-action:none;width:100%;height:100%}
+.config-stage .config-loading{position:absolute;z-index:3;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#e8ddd7;color:#491d29;font-size:12px}
+.config-spin{animation:louve-spin 1.3s linear infinite}
+@keyframes louve-spin{to{transform:rotate(360deg)}}
+.config-reset,.config-drag,.config-view-actions{position:absolute;z-index:2}
+.config-reset{top:17px;left:16px;border:1px solid #491d2947;background:#f8f4efee;color:#491d29;padding:11px 12px;display:flex;gap:6px;align-items:center;cursor:pointer;font-size:11px}
+.config-drag{top:21px;right:20px;background:#f8f4efdd;padding:7px 10px;font-size:10px;color:#491d29;pointer-events:none}
+.config-view-actions{bottom:18px;left:50%;transform:translateX(-50%);display:flex;background:#f8f4efed;backdrop-filter:blur(12px);padding:5px;gap:3px;white-space:nowrap;box-shadow:0 12px 34px #211d1e1b}
+.config-view-actions button{border:0;background:transparent;color:#491d29;padding:10px 15px;font-size:11px;font-weight:700;cursor:pointer}
+.config-view-actions button.selected{background:#491D29;color:#F8F4EF}
+.config-view-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.config-view-tools button{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #491d2944;padding:12px 14px;background:transparent;color:inherit;cursor:pointer;font-size:11px;font-weight:700;min-height:43px}
+.config-view-tools button.selected,.config-view-tools button:hover{background:#491D29;color:#F8F4EF}
+[data-theme="dark"] .config-view-tools button{border-color:#c88f9d66}
+.config-panel{background:#F8F4EF;padding:clamp(21px,3.2vw,38px);box-shadow:0 14px 50px #491d290d}
+[data-theme="dark"] .config-panel{background:#382d32}
+.config-panel-intro h3{font-family:'Cormorant Garamond','Noto Serif',Georgia,serif;font-weight:600;font-size:37px;line-height:1.15;color:inherit;margin:11px 0}
+.config-panel-intro p{font-size:12px;color:#705a60;line-height:1.7;margin:0}
+[data-theme="dark"] .config-panel-intro p{color:#e1c7ce}
+.config-option{padding:25px 0 21px;border-bottom:1px solid #491d2924}
+[data-theme="dark"] .config-option{border-color:#c88f9d44}
+.config-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;color:inherit}
+.config-label-row strong{font-size:13px;font-weight:700}
+.config-label-row>span{color:#875767;font-size:12px}
+[data-theme="dark"] .config-label-row>span{color:#edbac8}
+.config-color-list{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.config-color-list button{width:38px;height:38px;border:2px solid transparent;outline:1px solid transparent;background:transparent;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:3px}
+.config-color-list button span{display:block;width:100%;height:100%;border:1px solid #211d1e22;border-radius:50%}
+.config-color-list button.active{border-color:#491D29;outline-color:#f8f4ef}
+[data-theme="dark"] .config-color-list button.active{border-color:#F8F4EF;outline-color:#382d32}
+.config-material-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.config-material-list button{padding:13px 9px;text-align:left;background:#f1e8e5;border:1px solid #491d2921;color:#211D1E;min-width:0;cursor:pointer;min-height:103px}
+.config-material-list button.active{border-color:#491D29;box-shadow:inset 0 0 0 1px #491D29;background:#f1dce0}
+.config-material-list .config-material-title{display:block;font-size:12px;font-weight:700;line-height:1.4;min-height:32px}
+.config-material-list small{display:block;font-size:10px;line-height:1.4;min-height:30px}
+.config-material-price{display:block;margin-top:8px;font-weight:700;font-size:11px}
+[data-theme="dark"] .config-material-list button{background:#45373c;color:#F8F4EF;border-color:#c88f9d44}
+[data-theme="dark"] .config-material-list button.active{border-color:#C88F9D;box-shadow:inset 0 0 0 1px #C88F9D;background:#553845}
+.config-option input{width:100%;border:1px solid #491d2944;background:#fff9f4;color:#211D1E;padding:13px 15px;border-radius:0;font-size:14px;outline:none}
+.config-option input:focus{border-color:#491D29;box-shadow:0 0 0 2px #c88f9d55}
+[data-theme="dark"] .config-option input{background:#241d20;color:#F8F4EF;border-color:#c88f9d66}
+.config-help,.config-disclaimer{display:block;margin-top:9px;color:#765d63;font-size:10px;line-height:1.6}
+[data-theme="dark"] .config-help,[data-theme="dark"] .config-disclaimer{color:#e1c7ce}
+.config-pricing{padding:23px 0 12px}
+.config-pricing>div:not(.config-label-row){display:flex;justify-content:space-between;align-items:center;gap:12px;color:#665157;padding:8px 0;font-size:12px}
+[data-theme="dark"] .config-pricing>div:not(.config-label-row){color:#eddae0}
+.config-pricing .config-total{margin-top:12px;border-top:1px solid #491d2933;padding-top:16px!important;color:inherit!important;font-size:18px!important}
+.config-pricing .config-total strong:last-child{color:#491D29;font-size:23px}
+[data-theme="dark"] .config-pricing .config-total strong:last-child{color:#f1dce0}
+.config-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.config-cta button{display:flex;justify-content:center;align-items:center;gap:9px;min-height:47px;border:1px solid #491D29;font-size:12px;font-weight:700;cursor:pointer}
+.config-primary{background:#491D29;color:#F8F4EF}
+.config-secondary{background:transparent;color:#491D29}
+.config-primary:hover,.config-secondary:hover{transform:translateY(-2px)}
+[data-theme="dark"] .config-primary{background:#C88F9D;color:#211D1E;border-color:#C88F9D}
+[data-theme="dark"] .config-secondary{color:#F8F4EF;border-color:#C88F9D}
+.config-toast{display:flex;align-items:center;gap:9px;background:#491D29;color:#F8F4EF;padding:12px;margin-top:12px;font-size:12px}
+.louve-config button:focus-visible,.louve-config input:focus-visible{outline:2px solid #9c4565;outline-offset:3px}
+@media(max-width:980px){.config-layout{grid-template-columns:minmax(0,1fr)}.config-panel{max-width:none}.config-stage{height:510px}.config-edition{display:none}}
+@media(max-width:600px){.louve-config{padding:42px 14px}.louve-config-heading{margin-bottom:23px}.louve-config-heading h2{font-size:47px}.config-stage{height:390px}.config-drag{display:none}.config-reset{top:12px;left:10px;padding:9px}.config-view-actions{bottom:12px}.config-view-actions button{padding:10px 12px}.config-view-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.config-view-tools button{padding:8px 3px;font-size:10px;min-height:52px;line-height:1.3;flex-wrap:wrap}.config-view-tools svg{flex-shrink:0}.config-panel{padding:22px 18px}.config-material-list{gap:6px}.config-material-list button{padding:11px 8px}.config-material-list .config-material-title{font-size:11px}.config-material-list small{font-size:9px}.config-cta button{font-size:11px;padding:7px}.config-pricing .config-total strong:last-child{font-size:21px}}
+@media(max-width:375px){.louve-config{padding-inline:11px}.config-stage{height:350px}.config-material-list .config-material-title{min-height:44px}.config-view-tools button{font-size:9px}.config-panel{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){.louve-config *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
