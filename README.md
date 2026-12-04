@@ -1,42 +1,28 @@
-# LOUVE — Maison de Beauté
+# Унана — children's fashion storefront
 
-React + Vite luxury beauty storefront prototype with Mongolian UI, burgundy/rose/ivory/espresso themes, editorial photography, product discovery, shade selection, product details, persistent guest wishlist and cart, gift builder, beauty quiz, and **demonstration-only** checkout.
+Frontend v1 for the future Supabase + Vercel commerce platform. React + Vite. Mongolian storefront, lavender editorial design, fabric-inspired opening, scroll motion, variant-based cart, wishlist, filters, product viewer, size finder, outfit builder, gift preview, checkout and admin UI preview.
 
-## Local development
+## Run
+    npm install
+    npm run dev
+    npm test
+    npm run build
 
-Requires Node.js 20+.
+## Deployment
+Import the repository/feature branch in Vercel (Vite, dist). Vercel uses root base. For existing GitHub Pages, set UNANA_PAGES=1 at build time; the old Pages workflow is not the intended production pipeline. This branch does not provision or deploy anything.
 
-```bash
-npm install
-npm run dev
-npm run build
-```
+## Scope & truthful demo behavior
+- Products, prices, stocks, order examples and all business policies are illustrative. Checkout does not accept payments, transmit contact information, or create an order. Admin views are previews, not authenticated administration. Cart and favorites persist on this device only.
+- Editorial reference photos come from free-stock Pexels pages, listed below. They are **not verified supplier/catalog photos**, nor proof that models endorse the brand. Before public launch replace them with approved owned/supplier images and verify permissions and releases for intended commercial use. No external image bytes were downloaded or checked in; the demo uses Pexels CDN URLs and a graceful fallback.
+- The product viewer can play an ordered sequence of at least 24 genuine angle photos from product.spinFrames. No true spin sequence was supplied; current products have normal galleries, never fake 360° views. Later extend media schema for GLB.
+- CSS perspective fabric opening is a lightweight visual effect, not a cloth-physics simulation. Respects reduced motion and is skippable.
+- Size suggestions use sample height labels, not verified garment measurements.
 
-## Brand
+## Backend handoff
+src/data.js is the replaceable catalog source; src/commerce.js isolates cart math and sample inventory validation. Replace catalog and variant lookups with typed Supabase queries. Enforce inventory, price and order logic on the server via transactions. Never trust the demo cart quantities or totals. Implement RLS, role-based auth, server-side checkout, payment verification and audited admin actions before launch.
 
-- Burgundy `#491D29`
-- Dusty Rose `#C88F9D`
-- Soft Pink `#F1DCE0`
-- Ivory `#F8F4EF`
-- Espresso `#211D1E`
+## Image sources (editorial reference)
+Pexels pages (photo IDs): 5559998, 5559990, 5559988, 5560017, 5559989, 5559993, 5560770, 5561136 (Amina Filkins); 17713240 (Elina Volkova); 2565272 (Lisa Fotios); 9810137 (Vera Mezenkova); 27112918 (Zeynep Öngel); 7849073 (Vika Glitter); 19163668 (Adedayo Agboola); 10971276 (medinegurbet); 7671068 (Anastasia Shuraeva). See https://www.pexels.com/license/ and each photo's source page.
 
-Typography: Cormorant Garamond (Latin headings), Noto Serif (Cyrillic headings), Manrope (UI).
-
-## Important production notes
-
-- This is a **frontend prototype**. Authentication, newsletter, QPay, real orders, inventory, delivery, and backend checkout are **not connected**. The checkout explicitly confirms no real order or payment occurred.
-- Prices, discounts and descriptions in `src/data.js` are example values. Do not present them as verified inventory or launch unconfirmed promotions.
-- The two local `.webp` assets in `public/images` were supplied in the design conversation as references. Confirm their rights and replace with licensed LOUVE-owned imagery before a public launch.
-- Additional photos in `src/data.js` are demonstrative remote Unsplash image URLs and **have not been verified as exact matches or approved product photographs**. Replace with audited, licensed, per-product images. The app displays a styled fallback if an image fails.
-- Theme, guest wishlist and cart use `localStorage`; no sensitive payment information is stored.
-- When a shade-specific image does not exist, the Shade Studio shows a separate swatch instead of pretending the photo color changes.
-- Google-hosted fonts have fallback stacks; for production self-host properly licensed font files and audit Cyrillic glyph coverage.
-- Image remote URLs are a temporary demo dependency; production images should be stored locally/CDN with verified provenance and responsive sizes.
-
-## Manual QA targets
-
-Test widths 320, 375, 390, 768, 1024, 1440 and 1920px; verify light/dark text contrast, keyboard focus and Escape dismissal, product filters, wishlist, cart quantities, shade variants, gift builder, demo checkout, and reduced-motion handling.
-
-## Architecture
-
-`src/App.jsx`: storefront and interactive React components. `src/data.js`: replaceable illustrative catalog. `src/styles.css`: semantic tokens and responsive editorial styling. `public/images`: provided campaign reference photography.
+## Review
+Run build/test and manually check 320, 390, 768, 1440px screens, reduced-motion mode, keyboard navigation, product search, size selection, out-of-stock, cart quantity limits, persistence, galleries and preview checkout. Do not use this frontend as a real store until backend, assets and policies have been verified.

@@ -1,35 +1,37 @@
-// Editorial and product photography is illustrative, not verified LOUVE inventory.
-// Replace asset URLs and demo prices with approved catalog data before launch.
-export const photo = (id, width=900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
-export const imagery = {
-  rouge:'/images/louve-rouge.webp', nude:'/images/louve-nude.webp',
-  cosmetics:photo('photo-1596462502278-27bfdc403348'),
-  palette:photo('photo-1512496015851-a90fb38ba796'),
-  lipstick:photo('photo-1586495777744-4413f21062fa'),
-  gift:photo('photo-1607344645866-009c320b63e0'),
-  beauty:photo('photo-1522335789203-aabd1fc54bc9'),
-  foundation:photo('photo-1607602132700-068d249c66d0'),
-  cosmetics2:photo('photo-1611930022073-b7a4ba5fcccd'),
-  brush:photo('photo-1526045478516-99145907023c'),
-  mascara:photo('photo-1631214540242-3cd8c8e2b3b4')
+// Frontend sample catalog. These are editorial reference photographs, not supplier inventory.
+export const photo = (id, width = 900) => 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + width;
+export const images = {
+  hero: photo(5559998, 1800), story: photo(5559990, 1600), winter: photo(10971276, 1600),
+  baby: photo(17713240, 1100), girls: photo(5559988, 1000), boys: photo(5559989, 1000),
+  gift: photo(19163668, 1100), texture: photo(7671068, 1200)
 };
-const shades={
- rose:[['Rose Muse','#9C4D60'],['Pink Veil','#CC8495'],['Midnight Rouge','#662738']],
- pink:[['Ballet','#D995A8'],['Shell','#E9B4C1'],['Mauve','#9E6377']],
- nude:[['Nude Beige','#C99B86'],['Warm Sand','#B78268'],['Mocha','#855C4B']],
- dark:[['Espresso','#32252B'],['Brown','#604442']],
- shimmer:[['Champagne','#DFBEA0'],['Rose Gold','#CB9A9C'],['Pearl','#F1DCE0']]
-};
-export const products=[
- {id:'velvet-rouge',name:'Velvet Rouge',type:'Уруулын будаг',price:49900,category:'lip',image:imagery.rouge,images:[imagery.rouge,imagery.lipstick],shades:shades.rose,best:true,new:true,description:'Тансаг уруулын өнгө, өдөр бүрийн өөртөө итгэх мэдрэмж.'},
- {id:'glass-lip-glaze',name:'Glass Lip Glaze',type:'Уруул өнгөлөгч',price:39900,category:'lip',image:imagery.beauty,images:[imagery.beauty],shades:shades.pink,best:true,new:true,description:'Гялалзсан эффект бүхий уруулын өнгөлөгч.'},
- {id:'soft-kiss-tint',name:'Soft Kiss Tint',type:'Уруулын тинт',price:34900,category:'lip',image:imagery.nude,images:[imagery.nude,imagery.lipstick],shades:shades.rose,sale:true,description:'Зөөлөн мэдрэмжтэй, өдөр тутмын уруулын тинт.'},
- {id:'moonlight-palette',name:'Moonlight Palette',type:'Нүдний тень',price:69900,category:'eye',image:imagery.palette,images:[imagery.palette],shades:shades.shimmer,best:true,new:true,description:'Өдрийн болон үдшийн төрхийг бүтээх тень.'},
- {id:'lash-couture',name:'Lash Couture',type:'Сормуусны будаг',price:42900,category:'eye',image:imagery.mascara,images:[imagery.mascara],shades:shades.dark,new:true,description:'Нүдний харцыг тодруулах сормуусны будаг.'},
- {id:'starlight-shadow',name:'Starlight Shadow',type:'Гялалзсан тень',price:32900,category:'eye',image:imagery.palette,images:[imagery.palette],shades:shades.shimmer,sale:true,description:'Гэрэл ойлгосон тансаг гялалзсан тень.'},
- {id:'soft-bloom-blush',name:'Soft Bloom Blush',type:'Хацар өнгөлөгч',price:45900,category:'face',image:imagery.cosmetics,images:[imagery.cosmetics],shades:shades.pink,best:true,new:true,description:'Нүүрэнд өнгө, гэрэл нэмэх зөөлөн хацар өнгөлөгч.'},
- {id:'silk-skin-foundation',name:'Silk Skin Foundation',type:'Суурь энгэсэг',price:64900,category:'face',image:imagery.foundation,images:[imagery.foundation],shades:shades.nude,new:true,description:'Жигд харагдуулах суурь энгэсэг.'},
- {id:'pearl-glow',name:'Pearl Glow',type:'Гэрэлтүүлэгч',price:44900,category:'face',image:imagery.brush,images:[imagery.brush],shades:shades.shimmer,sale:true,description:'Байгалийн гэрэл мэт туяа нэмэх гэрэлтүүлэгч.'}
+export const categories = [
+  {id:'baby',name:'Нярай',sub:'0–2 нас',image:images.baby},
+  {id:'girls',name:'Охид',sub:'2–12 нас',image:images.girls},
+  {id:'boys',name:'Хөвгүүд',sub:'2–12 нас',image:images.boys},
+  {id:'winter',name:'Өвлийн сонголт',sub:'Дулаан хувцас',image:photo(9810137,1000)}
 ];
-export const categories=[{id:'eye',mn:'Нүд',en:'THE EYE EDIT',image:imagery.palette},{id:'lip',mn:'Уруул',en:'THE LIP EDIT',image:imagery.nude},{id:'face',mn:'Нүүр',en:'THE FACE EDIT',image:imagery.cosmetics}];
-export const money=value=>new Intl.NumberFormat('en-US').format(value)+' ₮';
+export const colorNames = {pink:'Тоостой ягаан',sage:'Ногоон',blue:'Цэнхэр',cream:'Сүүн цагаан',burgundy:'Дарсны улаан',oat:'Овьёосон',denim:'Жинсэн'};
+export const colorHex = {pink:'#cba4b3',sage:'#87967a',blue:'#91aec5',cream:'#ece2d0',burgundy:'#753e50',oat:'#b5a28e',denim:'#607c9e'};
+const make = (id,name,category,type,price,color,ids,sizes,season,extra={}) => ({
+  id,name,category,type,price,season,color,
+  images:ids.map(n=>photo(n,1100)),thumb:photo(ids[0],600),spinFrames:[],
+  variants:sizes.map((size,i)=>({id:id+'-'+color+'-'+size,sku:id.toUpperCase()+'-'+color.toUpperCase()+'-'+size,size,color,stock:i===sizes.length-1?0:3+i*2,price})),
+  ...extra
+});
+export const products = [
+  make('rose-knit','Зөөлөн сүлжмэл цамц','girls','Цамц',69900,'pink',[5559988,5560017],[90,100,110,120,130],'winter',{new:true,best:true}),
+  make('sage-knit','Өдөр тутмын сүлжмэл','boys','Цамц',64900,'sage',[5559989,5559993],[90,100,110,120,130],'winter',{new:true,best:true}),
+  make('denim-play','Жинсэн комбинзон','girls','Комбинзон',79900,'denim',[5560770],[100,110,120,130,140],'spring',{new:true}),
+  make('baby-soft','Нярайн боди','baby','Боди',29900,'cream',[17713240],[56,62,68,74,80],'all',{best:true}),
+  make('baby-blue','Өдөр тутмын боди','baby','Боди',32900,'blue',[2565272],[56,62,68,74,80],'all',{new:true}),
+  make('snow-coat','Дулаахан хүрэм','girls','Хүрэм',129900,'pink',[9810137],[90,100,110,120,130],'winter',{best:true}),
+  make('everyday-cardigan','Зөөлөн кардиган','girls','Цамц',74900,'oat',[5561136],[100,110,120,130,140],'spring',{new:true}),
+  make('party-dress','Баярын даашинз','girls','Даашинз',89900,'cream',[27112918],[100,110,120,130,140],'all',{best:true}),
+  make('boy-cozy','Сул загварын цамц','boys','Цамц',75900,'oat',[7849073],[110,120,130,140,150],'winter'),
+  make('gift-baby','Бяцхан бэлгийн багц','baby','Багц',89900,'pink',[19163668],[56,62,68,74],'all',{new:true})
+];
+export const nav = [['all','Бүгд'],['new','Шинэ'],['baby','Нярай'],['girls','Охид'],['boys','Хөвгүүд'],['winter','Өвөл'],['best','Эрэлттэй']];
+export const money = n=>new Intl.NumberFormat('mn-MN',{maximumFractionDigits:0}).format(n)+' ₮';
+export const findProduct = id=>products.find(p=>p.id===id);
+export const findVariant = id=>products.flatMap(p=>p.variants.map(v=>({...v,product:p}))).find(v=>v.id===id);
