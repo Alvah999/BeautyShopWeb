@@ -1,0 +1,16 @@
+/* Dedicated new-arrivals section; existing storefront styles are unchanged. */
+.arrivals{background:#e8e4ed;color:#302b35;padding:clamp(42px,5vw,82px) 0 clamp(36px,4vw,64px)}
+.arrivals-heading{padding:0 4.5%;margin-bottom:8px}
+.arrivals-gallery{height:clamp(380px,43vw,580px);width:100%;overflow:hidden}
+.arrivals-gallery .circular-gallery{color:#302b35}
+.arrivals-controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 4.5%;font-size:12px}
+.arrivals-controls>.text-link{justify-self:end}
+.arrivals-hint{color:#69616e}
+.arrivals-selected{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:6px;background:#d5cedf;font-size:13px;text-align:center}
+.arrivals-selected strong{white-space:nowrap}
+.arrivals-strip{display:grid;grid-auto-columns:minmax(170px,23%);grid-auto-flow:column;gap:12px;overflow-x:auto;padding:14px 4.5%;scroll-snap-type:x proximity}
+.arrival-tile{display:flex;flex-direction:column;gap:7px;padding:0;text-align:left;scroll-snap-align:center;font-size:13px}
+.arrival-photo{width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:7px;background:#d5cedf}
+.arrival-tile strong{font-weight:650}
+@media(max-width:760px){.arrivals{padding:40px 0 30px}.arrivals-heading{padding:0 4%}.arrivals-gallery{height:390px}.arrivals-controls{display:flex;flex-direction:column;gap:8px;padding:0 4%}.arrivals-selected{width:100%;max-width:360px}.arrivals-strip{grid-auto-columns:68%;padding-inline:4%}}
+@media(prefers-reduced-motion:reduce){.arrivals-strip{scroll-behavior:auto}}
