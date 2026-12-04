@@ -249,6 +249,7 @@ const CircularGallery = ({
   onItemClick,
   onActiveChange,
   onUnavailable,
+  navigationRequest,
   dpr,
   className = '',
   style,
@@ -1030,7 +1031,7 @@ const CircularGallery = ({
     engineRef.current = {
       wake,
       open: index => openSlot(slotFor(index)),
-      focus: index => setSlot(slotFor(index), false),
+      focus: index => setSlot(slotFor(index), true),
       close
     };
 
@@ -1067,6 +1068,7 @@ const CircularGallery = ({
   useEffect(() => {
     engineRef.current?.wake();
   });
+  useEffect(() => {if(navigationRequest)engineRef.current?.focus(navigationRequest.index);},[navigationRequest]);
 
   const count = list.length;
   const current = list[active % count] || list[0];

@@ -26,3 +26,8 @@ Pexels pages (photo IDs): 5559998, 5559990, 5559988, 5560017, 5559989, 5559993, 
 
 ## Review
 Run build/test and manually check 320, 390, 768, 1440px screens, reduced-motion mode, keyboard navigation, product search, size selection, out-of-stock, cart quantity limits, persistence, galleries and preview checkout. Do not use this frontend as a real store until backend, assets and policies have been verified.
+
+## Living Storybook rebuild
+The same React commerce components and sample catalog remain. The desktop scene uses one lazy-loaded Three.js renderer and a reversible native scroll controller (no R3F/GSAP duplication). The turning page integrates a changing tangent around an anchored spine; chapter controls remain HTML. The book uses lightweight canvas preview textures during turns, not full DOM rasterization. On small viewports the book uses a portrait CSS turn, and reduced-motion/WebGL errors use flat semantic paper spreads. Product catalog, filters and studio tools open through existing drawers; no backend was added. Sale chapter shows an empty state until verified original prices are supplied. The logo is local; catalog photos remain reference images. Existing admin preview is accessible through the account panel. Three.js is pinned to 0.170.0. 
+
+Run npm test and npm run build. Manual verification still required: book page alignment, lighting, texture CORS, scrolling and reverse scrolling, 320/390/768/1024/1440 widths, keyboard/focus return, context-loss fallback, real mobile performance and full commerce journeys. No production promotion is authorized.
