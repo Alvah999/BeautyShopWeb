@@ -12,7 +12,7 @@ export function Opening(){
   const close=()=>{setOpen(false);try{sessionStorage.setItem('unana:intro','1')}catch{}};
   useEffect(()=>{if(!open)return;const timer=setTimeout(close,2350);const key=e=>{if(e.key==='Escape')close()};window.addEventListener('keydown',key);return()=>{clearTimeout(timer);window.removeEventListener('keydown',key)}},[open]);
   if(!open)return null;
-  return <div className="intro" role="dialog" aria-label="Унана танилцуулга"><div className="fabric fabric-a"/><div className="fabric fabric-b"/><div className="fabric fabric-c"/><div className="intro-mark">унана<span>бяцхан ертөнц</span></div><button className="skip" onClick={close}>Алгасах <X size={15}/></button></div>;
+  return <div className="intro" role="dialog" aria-label="Унана танилцуулга"><div className="fabric fabric-a"/><div className="fabric fabric-b"/><div className="fabric fabric-c"/><div className="intro-mark"><img className="brand-logo intro-logo" src={import.meta.env.BASE_URL+'images/unana-logo.webp'} alt="Унана" width="300" height="300"/><span>бяцхан ертөнц</span></div><button className="skip" onClick={close}>Алгасах <X size={15}/></button></div>;
 }
 export function MotionSection({children,className='',id}){
   const ref=useRef(null);
